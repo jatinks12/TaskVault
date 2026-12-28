@@ -127,5 +127,33 @@ namespace Backend_Todo.Postgress
             int rowsAffected = ExecuteNonQuery(commandQuery, commandParams);
             return rowsAffected > 0;
         }
+
+        public async Task<string>  GetUserPasswordByIdQueryAsync(long id)
+        {
+            string user = "" ;
+            string commandQuery = $@"SELECT password FROM {TableName} WHERE id = @Id";
+            List<IDataParameter> commandParams = new List<IDataParameter> { new NpgsqlParameter("Id", id) };
+            using (var reader = ExecuteDataReader(commandQuery , commandParams))
+            {
+                if(reader.Read())
+                {
+                    user = reader.IsDBNull(reader.GetOrdinal("password"))?"":reader.GetString(reader.GetOrdinal("password"));
+                }
+            }
+            return user;
+
+        }
+
+        public async Task<bool> UpdateUserPasswordByIdQueryAsync(long id , string newPassword)
+        {
+            string commandQuery = $@"UPDATE {TableName} SET password = @Password WHERE id = @Id";
+            List<IDataParameter> commandParams = new List<IDataParameter>
+            {
+                new NpgsqlParameter("Id" , id),
+                new NpgsqlParameter("Password" , newPassword),
+            };
+            int rowAffected = ExecuteNonQuery(commandQuery, commandParams);
+            return rowAffected > 0;
+        }
     }
 }

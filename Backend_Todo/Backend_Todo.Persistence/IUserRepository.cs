@@ -13,5 +13,7 @@ namespace Backend_Todo.Persistence
         public Task<UserResponse> GetUserByIdQueryAsync(long id);
         public Task<bool> UpdateUserQueryAsync(UserResponse user);
         public Task<bool> DeleteUserQueryAsync(UserResponse user);
+        public Task<String> GetUserPasswordByIdQueryAsync(long id);
+        public Task<bool> UpdateUserPasswordByIdQueryAsync(long id , string newPassword);
     }
 }

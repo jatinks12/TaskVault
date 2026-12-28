@@ -1,6 +1,7 @@
 ﻿using Backend_Todo.API.Helpers;
 using Backend_Todo.Application.Helpers;
 using Backend_Todo.Application.Managements.UserManagement.Command.AddUsers;
+using Backend_Todo.Application.Managements.UserManagement.Command.ChangePassword;
 using Backend_Todo.Application.Managements.UserManagement.Command.DeleteUsers;
 using Backend_Todo.Application.Managements.UserManagement.Command.UpdateUsers;
 using Backend_Todo.Application.Managements.UserManagement.Queries.GetUsersList;
@@ -94,16 +95,16 @@ namespace Backend_Todo.API.Controllers
         ///Login User can change their password.
         /// </summary>
         /// <returns></returns>
-        //[HttpPost]
-        //[Route("ChangePassword")]
-        //[ProducesResponseType(StatusCodes.Status204NoContent)]
-        //[ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        //[ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        //[ProducesResponseType(typeof(ResponseModel),(int)HttpStatusCode.OK)]
-        //public async Task<ActionResult>ChangePassword ([FromBody]ChangePasswordCommand command)
-        //{
-        //    return Ok(await _mediator.Send(command));
-        //}
+        [HttpPost]
+        [Route("ChangePassword")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(ResponseModel), (int)HttpStatusCode.OK)]
+        public async Task<ActionResult> ChangePassword([FromBody] ChangePasswordCommand command)
+        {
+            return Ok(await _mediator.Send(command));
+        }
 
     }
 }
