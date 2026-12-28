@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/Common/">
+    <Project Path="Backend_Todo.Common/Backend_Todo.Common.csproj" Id="f215189f-88ee-4f0f-a848-4bd7f9556af5" />
+  </Folder>
+  <Folder Name="/Core/">
+    <Project Path="Backend_Todo.Application/Backend_Todo.Application.csproj" />
+    <Project Path="Backend_Todo.Domain/Backend_Todo.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Backend_Todo.Persistence/Backend_Todo.Persistence.csproj" Id="855c981e-7793-4a20-b03e-6d612c73620e" />
+    <Project Path="Backend_Todo.Postgress/Backend_Todo.Postgress.csproj" Id="42ba5155-f05a-466a-a86f-23abf71b11c6" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="Backend_Todo.API/Backend_Todo.API.csproj" />
+  </Folder>
+  <Folder Name="/SolutionItems/" />
+  <Folder Name="/SolutionItems/DbScript/">
+    <File Path="PgDbScript.sql" />
+    <File Path="UpgradeDbScript.sql" />
+  </Folder>
+</Solution>

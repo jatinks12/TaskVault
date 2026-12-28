@@ -1,0 +1,43 @@
+
+# ==============================
+# .NET
+# ==============================
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# ==============================
+# React
+# ==============================
+**/node_modules/
+**/dist/
+**/build/
+
+# ==============================
+# Environment variables
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Logs
+# ==============================
+*.log
+
+# ==============================
+# IDE
+# ==============================
+.vscode/
+
+# ==============================
+# Database Credentials
+# ==============================
+/Backend_Todo/Backend_Todo.API/appsettings.json
+/Backend_Todo/Backend_Todo.API/appsettings.Development.json
+
+# Ignore all .NET application settings
+**/appsettings.json
+**/appsettings.Development.json
