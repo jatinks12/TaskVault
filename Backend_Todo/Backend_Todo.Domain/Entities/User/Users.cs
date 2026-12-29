@@ -13,7 +13,8 @@ namespace Backend_Todo.Domain.Entities.User
         public string Email { get; set; }
         public string Password { get; set; }
         public UserType UserType { get; set; }
-        public long CreatedBy { get; set; }
-        public long UpdatedBy { get; set; }
+        public long TokenVersion { get; set; }
+        public long? CreatedBy { get; set; }
+        public long? UpdatedBy { get; set; }
     }
 }

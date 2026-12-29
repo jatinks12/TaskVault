@@ -22,3 +22,12 @@ THEN
 END IF; 
 
 END $$;
+
+Do $$
+BEGIN 
+IF (SELECT COUNT(*) FROM db_version WHERE version = 2) >0
+THEN 
+    UPDATE db_version SET VERSION = 3;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS "token_version" BIGINT NOT NULL DEFAULT 0;
+END IF;
+END $$;

@@ -20,5 +20,7 @@ namespace Backend_Todo.Common.Enums
 
         [Description("You are not authorized to access this functionality")]
         AccessDenied,
+        [Description("You Bearer token failed due to deletion or updation in the user detail")]
+        BearerAuthenticationFailed,
     }
 }

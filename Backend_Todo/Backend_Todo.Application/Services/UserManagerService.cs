@@ -10,6 +10,9 @@ using Microsoft.VisualBasic;
 using Microsoft.IdentityModel.Tokens;
 using Backend_Todo.Application.Interfaces;
 using Backend_Todo.Domain.Enums;
+using Backend_Todo.Common.Enums;
+using Backend_Todo.Common.Utility;
+using Backend_Todo.Common.Exceptions;
 
 namespace Backend_Todo.Application.Services
 {
@@ -20,6 +23,7 @@ namespace Backend_Todo.Application.Services
         private const string _userName = "userName";
         private const string _userEmail = "userEmail";
         private const string _userType = "userType";
+        private const string _tokenVersion = "tokenVersion";
 
         public UserManagerService(IHttpContextAccessor accessor)
         {
@@ -43,7 +47,8 @@ namespace Backend_Todo.Application.Services
                     new Claim(_userId , user.Id.ToString()),
                     new Claim(_userName , user.Name),
                     new Claim(_userEmail , user.Email),
-                    new Claim(_userType , user.UserType.ToString())
+                    new Claim(_userType , user.UserType.ToString()),
+                    new Claim(_tokenVersion , user.TokenVersion.ToString())
                 }),
                 Expires = DateTime.UtcNow.AddDays(1),
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
@@ -68,7 +73,7 @@ namespace Backend_Todo.Application.Services
         /// <typeparam name="T"></typeparam>
         /// <param name="claimKey">The claim key.</param>
         /// <returns></returns>
-        public T FetchClaim<T>(string claimKey)
+        private T FetchClaim<T>(string claimKey)
         {
             ClaimsIdentity claimsIdentity = GetUser().Identity as ClaimsIdentity;
             if (claimsIdentity != null && claimsIdentity.Claims != null && claimsIdentity.Claims.Count() > 0)
@@ -82,9 +87,9 @@ namespace Backend_Todo.Application.Services
         ///Gets the user identifier. 
         /// </summary>
         /// <returns></returns>
-        public int GetUserId()
+        public long GetUserId()
         {
-            return FetchClaim<Int32>(_userId);
+            return FetchClaim<long>(_userId);
         }
 
         ///<summary>
@@ -112,9 +117,16 @@ namespace Backend_Todo.Application.Services
         public UserType GetUserType()
         {
             string requestId = FetchClaim<string>(_userType);
-            UserType outResult;
-            UserType.TryParse(requestId, out outResult);
-            return outResult;
+           if(Enum.TryParse<UserType>(requestId , out UserType outResult))
+            {
+                return outResult;
+            }
+            throw new InternalServerException(ErrorMessages.AccessDenied.ToString(), ErrorMessages.AccessDenied.GetEnumDescription().ToString());
+        }
+        
+        public string GetTokenVersion()
+        {
+            return FetchClaim<string>(_tokenVersion);
         }
     }
 }

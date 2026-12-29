@@ -4,7 +4,9 @@ CREATE TABLE IF NOT EXISTS db_version (
   version INT NOT NULL
 );
 
-INSERT INTO db_version (version) VALUES (2);
+
+INSERT INTO db_version (version) SELECT 3 WHERE to_regclass('users') IS NULL 
+    AND NOT EXISTS (SELECT 1 FROM db_version); 
 
 --TABLE-users: All users list
 CREATE TABLE IF NOT EXISTS users (
@@ -13,6 +15,7 @@ CREATE TABLE IF NOT EXISTS users (
   email VARCHAR(256) UNIQUE NOT NULL,
   password VARCHAR(256) NOT NULL,
   user_type SMALLINT NOT NULL DEFAULT 2,
+  token_version BIGINT  NOT NULL DEFAULT 0,
   created_date TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   updated_date TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   created_by BIGINT , 

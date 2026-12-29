@@ -42,6 +42,7 @@ namespace Backend_Todo.Postgress
                     user.Name = reader.IsDBNull("name") ? "" : reader.GetString("name");
                     user.Email = reader.IsDBNull("email") ? "" : reader.GetString("email");
                     user.UserType = reader.IsDBNull("user_type") ? UserType.None : (UserType)reader.GetInt16("user_type");
+                    user.TokenVersion = reader.IsDBNull(reader.GetOrdinal("token_version")) ? 0 : reader.GetInt64(reader.GetOrdinal("token_version"));
                     user.Password = reader.IsDBNull("password") ? "" : reader.GetString("password");
                     user.CreatedDate = reader.IsDBNull("created_date") ? DateTime.MinValue : reader.GetDateTime("created_date");
                     user.UpdatedDate = reader.IsDBNull("updated_date") ? DateTime.MinValue : reader.GetDateTime("updated_date");

@@ -38,7 +38,7 @@ namespace Backend_Todo.Postgress
             };
         }
 
-        public async Task<UserListVM> GetAllUsersListQueryAsync(int pageNo, int pageSize, int loggedInUserId)
+        public async Task<UserListVM> GetAllUsersListQueryAsync(int pageNo, int pageSize, long loggedInUserId)
         {
             UserListVM userList = new UserListVM();
             int offset = pageSize * (pageNo - 1);
@@ -102,7 +102,7 @@ namespace Backend_Todo.Postgress
 
         public async Task<bool> UpdateUserQueryAsync(UserResponse user)
         {
-            string commandQuery = $@"UPDATE {TableName} SET name = @UserName , email = @Email , user_type = @UserType , updated_by=@updatedBy , updated_date = @updatedDate WHERE id = @Id";
+            string commandQuery = $@"UPDATE {TableName} SET name = @UserName , email = @Email , user_type = @UserType , token_version = token_version+1 , updated_by=@updatedBy , updated_date = @updatedDate WHERE id = @Id";
 
             List<IDataParameter> commandParams = new List<IDataParameter>
             {
@@ -111,7 +111,8 @@ namespace Backend_Todo.Postgress
                 new NpgsqlParameter("Email", user.Email),
                 new NpgsqlParameter("UserType",(int)user.UserType),
                 new NpgsqlParameter("updatedBy",user.UpdatedBy),
-                new NpgsqlParameter("updatedDate",user.UpdatedDate)
+                new NpgsqlParameter("updatedDate",user.UpdatedDate),
+
             };
             int rowsAffected = ExecuteNonQuery(commandQuery, commandParams);
             return rowsAffected > 0;
@@ -154,6 +155,21 @@ namespace Backend_Todo.Postgress
             };
             int rowAffected = ExecuteNonQuery(commandQuery, commandParams);
             return rowAffected > 0;
+        }
+
+        public async Task<long?> GetTokenVersionAsync(long id)
+        {
+            long? tokenVersion = null;
+            string commandQuery = $@"SELECT token_version FROM {TableName} WHERE id = @Id";
+            List<IDataParameter> commandParams = new List<IDataParameter> { new NpgsqlParameter("Id", id) };
+            using (var reader = ExecuteDataReader(commandQuery , commandParams))
+            {
+                if(reader.Read())
+                {
+                    tokenVersion = reader.IsDBNull(reader.GetOrdinal("token_version")) ? null : reader.GetInt64(reader.GetOrdinal("token_version"));
+                }
+            }
+            return tokenVersion;
         }
     }
 }

@@ -11,11 +11,13 @@ namespace Backend_Todo.Application.Interfaces
     {
 
         string GenerateToken(Users user, string tokenKey);
-        int GetUserId();
+        long GetUserId();
         string GetUserName();
         string GetUserEmail();
         UserType GetUserType();
-        ClaimsPrincipal GetUser(); 
+        ClaimsPrincipal GetUser();
+
+        string GetTokenVersion();
 
 
 
