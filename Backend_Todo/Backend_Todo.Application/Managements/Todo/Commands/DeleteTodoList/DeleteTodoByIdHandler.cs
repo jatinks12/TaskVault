@@ -1,4 +1,5 @@
-﻿using Backend_Todo.Common.Enums;
+﻿using Backend_Todo.Application.Interfaces;
+using Backend_Todo.Common.Enums;
 using Backend_Todo.Common.Exceptions;
 using Backend_Todo.Common.Utility;
 using Backend_Todo.Domain.Models.Common;
@@ -15,19 +16,22 @@ namespace Backend_Todo.Application.Managements.Todo.Commands.DeleteTodoList
     public class DeleteTodoByIdHandler : IRequestHandler<DeleteTodoByIdCommand , ResponseModel>
     {
         private readonly ITodoRepository _todoRepository;
+        private readonly IUserManagerService _userManager;
         
-        public DeleteTodoByIdHandler(ITodoRepository todoRepository)
+        public DeleteTodoByIdHandler(ITodoRepository todoRepository , IUserManagerService userManager)
         {
             _todoRepository = todoRepository;
+            _userManager = userManager;
         }
 
         public async Task<ResponseModel> Handle(DeleteTodoByIdCommand request , CancellationToken cancellationToken)
         {
-            TodoList todo = await _todoRepository.GetTodoByIdQueryAsync(request.Id);
+            long loggedInUserId = _userManager.GetUserId();
+            TodoList todo = await _todoRepository.GetTodoByIdQueryAsync(request.Id , loggedInUserId);
             if (todo == null || todo.Id == 0)
                 throw new NotFoundException(ErrorMessages.RecordNotFound.ToString(), ErrorMessages.RecordNotFound.GetEnumDescription().ToString());
 
-            bool res= await _todoRepository.DeleteTodoByIdQueryAsync(request.Id);
+            bool res= await _todoRepository.DeleteTodoByIdQueryAsync(request.Id , loggedInUserId);
 
             if(res)
             {

@@ -86,7 +86,7 @@ namespace Backend_Todo.Postgress
 
         public async Task<UserResponse>GetUserByIdQueryAsync(long id)
         {
-            UserResponse user = new UserResponse();
+            UserResponse user = null;
             string commandQuery = $@"SELECT * FROM {TableName} WHERE id = @Id";
             List<IDataParameter> commandParams = new List<IDataParameter> { new NpgsqlParameter("Id", id) };
 

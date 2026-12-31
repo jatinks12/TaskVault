@@ -4,7 +4,9 @@ using Backend_Todo.Application.Managements.UserManagement.Command.AddUsers;
 using Backend_Todo.Application.Managements.UserManagement.Command.ChangePassword;
 using Backend_Todo.Application.Managements.UserManagement.Command.DeleteUsers;
 using Backend_Todo.Application.Managements.UserManagement.Command.UpdateUsers;
+using Backend_Todo.Application.Managements.UserManagement.Queries.GetUserById;
 using Backend_Todo.Application.Managements.UserManagement.Queries.GetUsersList;
+using Backend_Todo.Domain.Entities.User;
 using Backend_Todo.Domain.Models;
 using Backend_Todo.Domain.Models.Common;
 using MediatR;
@@ -36,6 +38,25 @@ namespace Backend_Todo.API.Controllers
         [Route("List")] 
         public async Task<ActionResult> GetUsersList([FromBody]GetUsersListQuery command)
         {
+            return Ok(await _mediator.Send(command));
+        }
+
+
+        ///<summary>
+        ///Get User by Id. (Date:31-Dec-2026 , Developer: Jatin Kumar Sharma)
+        /// </summary>
+        /// <param name="Id">The identifier</param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("{Id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ResponseModel<UserResponse>),(int)HttpStatusCode.OK)]
+        [SystemAdminAuthorizeAttribute]
+        public async Task<ActionResult> GetUserById(long Id)
+        {
+            GetUserByIdQuery command = new GetUserByIdQuery() { Id = Id };
             return Ok(await _mediator.Send(command));
         }
 

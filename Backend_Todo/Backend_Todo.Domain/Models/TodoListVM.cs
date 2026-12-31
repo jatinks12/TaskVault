@@ -6,8 +6,8 @@ namespace Backend_Todo.Domain.Models
     {
      public long TotalRecords { get; set; }
      public long TotalPages { get; set; }
-     public int CurrentPage { get; set; }
-     public int PageSize { get; set;  }
+     public long CurrentPage { get; set; }
+     public long PageSize { get; set;  }
      public IEnumerable<TodoList> TodoLists { get; set; }
     }
 }

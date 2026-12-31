@@ -7,13 +7,15 @@ namespace Backend_Todo.Persistence
 {
     public interface ITodoRepository
     {
-        Task<List<TodoList>> GetAllTodoListQueryAsync();
+        Task<List<TodoList>> GetAllTodoListQueryAsync(long userId);
+
+        Task<TodoListVM> GetTodoListQueryAsync(long currentPage, long pageSize, long userId);
         Task<bool> AddTodoListQueryAsync(TodoList todoList);
 
         Task<bool> UpdateTodoListQueryAsync(TodoList todoList);
 
-        Task<TodoList> GetTodoByIdQueryAsync(long id);
+        Task<TodoList> GetTodoByIdQueryAsync(long id, long userId);
 
-        Task<bool> DeleteTodoByIdQueryAsync(long id);
+        Task<bool> DeleteTodoByIdQueryAsync(long id , long userId);
     }
 }

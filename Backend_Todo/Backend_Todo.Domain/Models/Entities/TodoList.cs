@@ -10,5 +10,6 @@ namespace Backend_Todo.Domain.Models.Entities
         public long Id { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
+        public long UserId { get; set; }
     }
 }

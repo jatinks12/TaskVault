@@ -15,12 +15,15 @@ namespace Backend_Todo.Application.Managements.Todo.Commands.AddTodoList
     public class AddTodoListHandler : IRequestHandler<AddTodoListCommand, ResponseModel>
     {
         public readonly ITodoRepository _todoRepository;
-        public readonly IMapper _mapper; 
+        public readonly IMapper _mapper;
 
-        public AddTodoListHandler(ITodoRepository todoRepository , IMapper mapper)
+        private readonly IUserManagerService _managerServices;
+
+        public AddTodoListHandler(ITodoRepository todoRepository , IMapper mapper , IUserManagerService managerServices)
         {
             _todoRepository = todoRepository;
             _mapper = mapper;
+            _managerServices = managerServices;
         }
 
         public async Task<ResponseModel> Handle(AddTodoListCommand request, CancellationToken cancellationToken)
@@ -28,6 +31,7 @@ namespace Backend_Todo.Application.Managements.Todo.Commands.AddTodoList
             Domain.Models.Entities.TodoList todolist = _mapper.Map<Domain.Models.Entities.TodoList>(request);
 
             todolist.CreatedDate = todolist.UpdatedDate = DateTime.UtcNow;
+            todolist.UserId = _managerServices.GetUserId();
 
             bool isAdded = await _todoRepository.AddTodoListQueryAsync(todolist);
 
